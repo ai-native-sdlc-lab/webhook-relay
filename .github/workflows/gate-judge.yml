@@ -9,7 +9,7 @@ permissions: {}
 
 jobs:
   judge:
-    uses: ai-native-sdlc-lab/ai-native-sdlc/.github/workflows/gate-judge.yml@refs/heads/main
+    uses: ai-native-sdlc-lab/ai-native-sdlc/.github/workflows/gate-judge.yml@main
     permissions:
       actions: read
       contents: read

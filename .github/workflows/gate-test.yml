@@ -7,6 +7,6 @@ permissions: {}
 
 jobs:
   test:
-    uses: ai-native-sdlc-lab/ai-native-sdlc/.github/workflows/gate-test.yml@refs/heads/main
+    uses: ai-native-sdlc-lab/ai-native-sdlc/.github/workflows/gate-test.yml@main
     permissions:
       contents: read
