@@ -1,0 +1,17 @@
+name: gate-judge
+
+on:
+  workflow_run:
+    workflows: [gate-test]
+    types: [completed]
+
+permissions: {}
+
+jobs:
+  judge:
+    uses: ai-native-sdlc-lab/ai-native-sdlc/.github/workflows/gate-judge.yml@ab8c4f89771155dec35ca348f4cec2718ddc88d2
+    permissions:
+      actions: read
+      contents: read
+    secrets:
+      JUDGE_APP_KEY: ${{ secrets.JUDGE_APP_KEY }}

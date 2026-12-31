@@ -1,0 +1,20 @@
+# 요구사항을 확인하는 테스트. 이름은 `묶음::클래스::이름`이며 매개변수는 적지 않는다.
+
+[links]
+"REQ-001" = [
+    "relay::test/signature.test.ts::올바른 서명을 받아들인다",
+    "relay::test/signature.test.ts::서명한 내용이 하나라도 바뀌면 거절한다",
+    "relay::test/signature.test.ts::5분보다 오래되었거나 앞선 요청을 거절한다",
+    "relay::test/server.test.ts::서명이 틀린 요청과 등록되지 않은 source를 똑같이 거절한다",
+]
+"REQ-002" = [
+    "relay::test/server.test.ts::잘못된 본문과 이벤트 ID를 거절한다",
+    "relay::test/server.test.ts::본문은 256KB까지만 받는다",
+]
+"REQ-003" = ["relay::test/server.test.ts::같은 이벤트는 24시간 동안 한 번만 전달한다"]
+"REQ-004" = [
+    "relay::test/server.test.ts::일시적인 오류는 간격을 늘리며 다시 보낸다",
+    "relay::test/server.test.ts::다섯 번 실패하면 포기한다",
+    "relay::test/server.test.ts::다시 보내도 소용없는 오류는 바로 포기한다",
+]
+"REQ-005" = ["relay::test/server.test.ts::전달 기록은 관리자 토큰이 있어야 볼 수 있다"]

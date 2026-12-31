@@ -1,0 +1,10 @@
+{
+  "port": 8080,
+  "sources": [
+    {
+      "name": "payments",
+      "secretEnv": "PAYMENTS_WEBHOOK_SECRET",
+      "targetUrl": "http://127.0.0.1:9000/hooks/payments"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+# 이 프로젝트의 합격 기준. 바꾸려면 관리자의 승인이 필요하다.
+max_mode = "autonomous"
+sensitive_paths = ["src/config.ts", "src/signature.ts"]
+settings_paths = ["package.json", "package-lock.json", "tsconfig.json"]
+other_paths = [".gitignore", "README.md", "config.example.json"]
+
+[coverage]
+changed_lines = 80
+changed_branches = 70
+max_drop = 1.0
+
+[scan]
+high_severity = 7.0
+semgrep_rules = ["javascript/lang/security", "typescript/lang"]
+
+[[suites]]
+name = "relay"
+setup = [["npm", "ci"]]
+build = [["node_modules/.bin/tsc", "--noEmit"]]
+test = [[
+    "node_modules/.bin/vitest", "run", "--dir=test",
+    "--reporter=junit", "--outputFile=gate-junit.xml",
+    "--coverage.enabled", "--coverage.reportOnFailure", "--coverage.provider=v8", "--coverage.include=src/**",
+    "--coverage.reporter=lcovonly", "--coverage.reportsDirectory=gate-coverage",
+]]
+clean = ["gate-coverage"]
+junit = "gate-junit.xml"
+coverage = "gate-coverage/lcov.info"
+sources = ["src/**/*.ts"]
+tests = ["test/**"]
+
+[suites.coverage_exclude]
+"src/main.ts" = "설정을 읽어 서버를 띄우기만 한다. 테스트가 이 파일을 불러오지 않는다"
