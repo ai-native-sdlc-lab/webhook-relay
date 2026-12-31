@@ -1,0 +1,4 @@
+id = "WORK-0001"
+title = "README에 병합 절차를 적고 하네스의 main을 부른다"
+kind = "chore"
+mode = "standard"
