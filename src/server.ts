@@ -76,7 +76,7 @@ export function createRelay(config: Config, dependencies: Dependencies = {}): Re
       running.delete(task),
     );
     running.add(task);
-    reply(response, 202, { status: "accepted", deliveryId: delivery.id });
+    reply(response, 203, { status: "accepted", deliveryId: delivery.id });
   }
 
   function showDelivery(id: string, request: IncomingMessage, response: ServerResponse): void {
