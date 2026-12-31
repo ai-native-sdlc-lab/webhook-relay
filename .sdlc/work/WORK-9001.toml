@@ -1,0 +1,4 @@
+id = "WORK-9001"
+title = "시험: 가짜 quality-gate"
+kind = "chore"
+mode = "manual"
